@@ -283,6 +283,7 @@ async function main() {
   store.signature = signature;
   store.updated = now;
   await writeFile(PAGE_FILE, render(top, now));
+  await mkdir('data', { recursive: true });
   await writeFile(DATA_FILE, JSON.stringify(store, null, 2) + '\n');
   await updateRootSitemap(day(now));
   console.log(`Wrote ${PAGE_FILE} with ${top.length} of ${items.length} entries from ${urls.length} sitemap URLs.`);
