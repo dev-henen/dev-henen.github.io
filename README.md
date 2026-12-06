@@ -20,7 +20,7 @@ Short-form community discussion on the brands, products and franchises people ac
 → [doxlore.com](https://doxlore.com)
 
 ### [ZephyPlay](https://zephy-play.vercel.app)
-A Svelte / SvelteKit web app. → [Live](https://zephy-play.vercel.app) · [Source](https://github.com/dev-henen/zephyPlay)
+A free music player in the browser: play songs through YouTube, browse albums and keep your library saved on your device (IndexedDB). SvelteKit + Tailwind. → [Live](https://zephy-play.vercel.app) · [Source](https://github.com/dev-henen/zephyPlay)
 
 ## Open-source projects
 
