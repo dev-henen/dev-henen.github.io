@@ -189,10 +189,10 @@ ${list.map((it) => `        <li data-type="${esc(it.type)}"><span class="type t-
   .day{padding:14px 0 4px}
   .day h2{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
   ol{list-style:none;margin:0;padding:0;background:var(--card);border-radius:8px}
-  li{display:flex;align-items:center;gap:12px;padding:10px 14px}
-  li+li{box-shadow:0 -1px 0 rgba(255,255,255,.04)}
+  ol li{display:flex;align-items:center;gap:12px;padding:10px 14px}
+  ol li+li{box-shadow:0 -1px 0 rgba(255,255,255,.04)}
   li a{color:var(--text)}
-  .type{flex:none;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:rgba(124,196,255,.12);color:var(--accent);min-width:68px;text-align:center}
+  .type{flex:none;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:rgba(124,196,255,.12);color:var(--accent);min-width:88px;text-align:center}
   .t-topic{background:rgba(182,156,255,.14);color:#c7b6ff}
   .t-product{background:rgba(124,196,255,.12);color:var(--accent)}
   .t-entity{background:rgba(126,231,170,.12);color:#8fe3b4}
@@ -295,7 +295,7 @@ async function main() {
 
   // Only rewrite files when the list itself changed, so the bot doesn't commit every run.
   const signature = JSON.stringify(top.map((i) => [i.loc, i.date, i.type, i.title]));
-  if (store.signature === signature) { console.log(`No changes (${top.length} entries).`); return; }
+  if (store.signature === signature && !process.env.FORCE) { console.log(`No changes (${top.length} entries).`); return; }
 
   store.signature = signature;
   store.updated = now;
