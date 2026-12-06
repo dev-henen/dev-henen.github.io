@@ -29,7 +29,5 @@ A free music player in the browser: play songs through YouTube, browse albums an
 | [**angela-ai**](https://github.com/dev-henen/angela-ai) | Offline-capable desktop AI assistant for small businesses and schools: local LLM via Ollama, RAG, OCR, web search, Whisper meeting minutes, Gmail and Calendar | TypeScript, Ollama |
 | [**svelte-number-formatter**](https://github.com/dev-henen/svelte-number-formatter) | Reactive number formatter for Svelte with live currency, percent and decimal formatting and validation ([npm](https://www.npmjs.com/package/svelte-number-formatter)) | Svelte, TypeScript |
 | [**js-ts-utils**](https://github.com/dev-henen/js-ts-utils) | JavaScript and TypeScript utilities for React, Next.js, Svelte and SvelteKit | JS, TS |
-| [**Banking App in PHP & MySQL**](https://github.com/dev-henen/Banking-App-in-PHP-MySQL-JavaScript-HTML-CSS) | Web banking system with admin and customer dashboards and funds transfers | PHP (OOP), MySQL |
 | [**Chat App in PHP & MySQL**](https://github.com/dev-henen/Chat-App-in-PHP-MySQL) | Messaging app with friends, image messages, replies and online status | PHP (OOP), MySQL |
 | [**H-Blog-Manager-Script**](https://github.com/dev-henen/H-Blog-Manager-Script) | Blog CMS with custom templates, admin dashboard and newsletters | PHP, MySQL |
-| [**benue-international-marathon**](https://github.com/dev-henen/benue-international-marathon) | Event management web app for the Benue International Marathon | PHP, Twig, Tailwind |
