@@ -81,44 +81,39 @@
 </script>
 
 <style>
-  :root{--bg:#0b0d12;--panel:#12151c;--line:#232835;--text:#e8eaf0;--muted:#9aa3b5;--accent:#7cc4ff;--accent2:#b69cff}
+  :root{--bg:#0d0f13;--card:#161920;--text:#e6e8ec;--muted:#8e96a5;--accent:#7cc4ff}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  header.top{border-bottom:1px solid var(--line)}
-  nav{display:flex;justify-content:space-between;align-items:center;height:60px}
-  nav .brand{font-weight:700;color:var(--text)}
-  nav ul{list-style:none;display:flex;gap:20px;margin:0;padding:0}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  nav{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav .brand{font-weight:600;color:var(--text)}
+  nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0}
   nav ul a{color:var(--muted)}
-  .hero{display:flex;gap:28px;align-items:center;padding:64px 0 40px}
-  .hero img{width:112px;height:112px;border-radius:50%;border:2px solid var(--line)}
-  h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:0 0 10px}
-  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{color:var(--muted);font-size:18px;margin:0 0 18px;max-width:640px}
-  .btns{display:flex;gap:10px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid var(--line);color:var(--text);background:var(--panel)}
-  .btn.primary{background:var(--accent);color:#06121d;border-color:var(--accent);font-weight:600}
-  .btn:hover{text-decoration:none;filter:brightness(1.1)}
-  section{padding:36px 0}
-  h2{font-size:24px;margin:0 0 6px}
-  .sub{color:var(--muted);margin:0 0 22px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-  article.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column}
-  article.card.featured{border-color:#2d4a66;background:linear-gradient(180deg,#14202e,var(--panel))}
-  .card h3{margin:0 0 6px;font-size:18px}
-  .card p{color:var(--muted);margin:0 0 14px;flex:1}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
-  .tags li{font-size:12px;padding:2px 8px;border-radius:999px;background:#1b2030;color:#c3cbe0}
-  .links{display:flex;gap:14px;font-size:14px}
-  footer{border-top:1px solid var(--line);color:var(--muted);padding:28px 0;margin-top:30px;font-size:14px}
-  @media(max-width:640px){.hero{flex-direction:column;align-items:flex-start;padding-top:40px}nav ul{gap:12px;font-size:14px}}
+  .hero{padding:48px 0 24px}
+  h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 10px;font-weight:650}
+  .lead{color:var(--muted);font-size:16px;margin:0 0 18px;max-width:600px}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{padding:8px 14px;border-radius:6px;background:var(--card);color:var(--text);font-size:14px}
+  .btn.primary{background:var(--accent);color:#06121d;font-weight:600}
+  .btn:hover{text-decoration:none;opacity:.9}
+  section{padding:24px 0}
+  h2{font-size:18px;margin:0 0 14px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .card{background:var(--card);border-radius:8px;padding:16px;display:flex;flex-direction:column}
+  .ic{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:rgba(124,196,255,.12);color:var(--accent);margin-bottom:10px}
+  .card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+  .card h3 a{color:var(--text)}
+  .card p{color:var(--muted);font-size:13.5px;margin:0 0 10px;flex:1}
+  .meta{font-size:12px;color:#6f7787;margin-bottom:10px}
+  .links{display:flex;gap:14px;font-size:13px}
+  .links a{display:inline-flex;align-items:center;gap:5px}
+  footer{color:var(--muted);padding:24px 0;margin-top:16px;font-size:13px}
 </style>
 </head>
 <body>
-<header class="top">
+<header>
   <div class="wrap">
     <nav aria-label="Main">
       <a class="brand" href="./">Projects</a>
@@ -132,85 +127,86 @@
 
 <main class="wrap">
   <section class="hero" aria-labelledby="intro">
-    <div>
-      <h1 id="intro">Software that <span>does the tedious part</span> for you</h1>
-      <p class="lead">An AI video editor you edit by asking, a place to read the whole argument about any brand in thirty seconds, and a set of open-source AI assistants, Svelte libraries and PHP apps. All free to try.</p>
-      <div class="btns">
-        <a class="btn primary" href="https://dev-henen.github.io/videditbridge/index.html">Try VideditBridge</a>
-        <a class="btn" href="https://doxlore.com">Visit Doxlore</a>
-        <a class="btn" href="#open-source">Open-source projects</a>
-      </div>
+    <h1 id="intro">Software that does the tedious part for you</h1>
+    <p class="lead">An AI video editor you edit by asking, a place to read the whole argument about any brand in thirty seconds, and open-source AI assistants, Svelte libraries and PHP apps.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://dev-henen.github.io/videditbridge/index.html">Try VideditBridge</a>
+      <a class="btn" href="https://doxlore.com">Visit Doxlore</a>
     </div>
   </section>
 
   <section id="products" aria-labelledby="products-h">
     <h2 id="products-h">Products</h2>
-    <p class="sub">Live apps you can use today.</p>
     <div class="grid">
-      <article class="card featured">
-        <h3><a href="https://dev-henen.github.io/videditbridge/index.html">VideditBridge: an AI video editor</a></h3>
-        <p>A video editor you edit by asking. Tell Claude, ChatGPT or Gemini what you want and watch it cut, grade, caption, add titles and narrate your video. Free desktop app for Windows, macOS and Linux, built on an open JSON edit format with FFmpeg and GPU rendering, local Whisper transcription and local voices.</p>
-        <ul class="tags"><li>AI</li><li>Video editing</li><li>TypeScript</li><li>Rust</li><li>FFmpeg</li><li>MCP</li></ul>
-        <div class="links"><a href="https://dev-henen.github.io/videditbridge/index.html">Website</a><a href="https://github.com/dev-henen/videditbridge">Source code</a></div>
-      </article>
-      <article class="card featured">
-        <h3><a href="https://doxlore.com">Doxlore: the argument about every brand, in one place</a></h3>
-        <p>Short-form community discussion on the brands, products and franchises people actually care about, with a daily AI summary of every angle, so you can catch up in thirty seconds instead of scrolling for twenty minutes.</p>
-        <p>Topics are curated, not generated. Each page carries a daily overview of the distinct arguments being made. Comments are capped at 600 characters. Reading needs no account, and there is no advertising. It also has free in-browser image tools (format conversion, compression, EXIF stripping) that run on WebAssembly, so your file is never uploaded.</p>
-        <ul class="tags"><li>Community</li><li>AI summaries</li><li>Brands</li><li>WebAssembly</li><li>TypeScript</li></ul>
-        <div class="links"><a href="https://doxlore.com">doxlore.com</a></div>
+      <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></div>
+        <h3><a href="https://dev-henen.github.io/videditbridge/index.html">VideditBridge</a></h3>
+        <p>An AI video editor you edit by asking. Claude, ChatGPT or Gemini cut, caption and narrate for you. Free for Windows, macOS and Linux.</p>
+        <div class="meta">TypeScript · Rust · FFmpeg</div>
+        <div class="links"><a href="https://dev-henen.github.io/videditbridge/index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Website</a><a href="https://github.com/dev-henen/videditbridge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Source</a></div>
       </article>
       <article class="card">
-        <h3><a href="https://zephy-play.vercel.app">ZephyPlay: a free web music player</a></h3>
-        <p>A music player in the browser. Search and play songs through YouTube, browse albums, and keep your library saved on your device with IndexedDB, with no account needed. Built with SvelteKit and Tailwind CSS.</p>
-        <ul class="tags"><li>Music</li><li>SvelteKit</li><li>Tailwind</li><li>IndexedDB</li></ul>
-        <div class="links"><a href="https://zephy-play.vercel.app">Live site</a><a href="https://github.com/dev-henen/zephyPlay">Source code</a></div>
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3><a href="https://doxlore.com">Doxlore</a></h3>
+        <p>The argument about every brand, in one place. Short community takes with a daily AI summary, so you catch up in thirty seconds.</p>
+        <div class="meta">Community · AI summaries</div>
+        <div class="links"><a href="https://doxlore.com"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>doxlore.com</a></div>
+      </article>
+      <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3><a href="https://zephy-play.vercel.app">ZephyPlay</a></h3>
+        <p>A free music player in the browser. Play songs through YouTube, browse albums and keep your library on your device.</p>
+        <div class="meta">SvelteKit · IndexedDB</div>
+        <div class="links"><a href="https://zephy-play.vercel.app"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Live</a><a href="https://github.com/dev-henen/zephyPlay"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Source</a></div>
       </article>
     </div>
   </section>
 
   <section id="open-source" aria-labelledby="oss-h">
-    <h2 id="oss-h">Open-source projects</h2>
-    <p class="sub">Free, public source code on GitHub.</p>
+    <h2 id="oss-h">Open source</h2>
     <div class="grid">
       <article class="card">
-        <h3><a href="https://github.com/dev-henen/angela-ai">Angela: a local AI assistant</a></h3>
-        <p>An offline-capable desktop AI assistant for small businesses, schools and local organizations. It runs a local LLM through Ollama, with RAG over your documents, OCR, web search, Whisper meeting minutes, Gmail and Calendar tools, and encrypted storage.</p>
-        <ul class="tags"><li>AI</li><li>Ollama</li><li>RAG</li><li>TypeScript</li></ul>
-        <div class="links"><a href="https://github.com/dev-henen/angela-ai">Source code</a></div>
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4M8 14h.01M16 14h.01"/></svg></div>
+        <h3><a href="https://github.com/dev-henen/angela-ai">Angela</a></h3>
+        <p>An offline desktop AI assistant on a local LLM via Ollama, with document search, OCR, web search and meeting minutes.</p>
+        <div class="meta">TypeScript · Ollama</div>
+        <div class="links"><a href="https://github.com/dev-henen/angela-ai"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Source</a></div>
       </article>
       <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></div>
         <h3><a href="https://github.com/dev-henen/svelte-number-formatter">svelte-number-formatter</a></h3>
-        <p>A reactive number formatter for Svelte and TypeScript. It formats inputs live as currency, percentages or decimals, validates them, and handles locales, min/max ranges and stepper controls.</p>
-        <ul class="tags"><li>Svelte</li><li>TypeScript</li><li>npm</li></ul>
-        <div class="links"><a href="https://github.com/dev-henen/svelte-number-formatter">Source code</a><a href="https://www.npmjs.com/package/svelte-number-formatter">npm</a></div>
+        <p>Live currency, percent and decimal formatting with validation for Svelte inputs.</p>
+        <div class="meta">Svelte · TypeScript</div>
+        <div class="links"><a href="https://github.com/dev-henen/svelte-number-formatter"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Source</a><a href="https://www.npmjs.com/package/svelte-number-formatter"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.3 9 5.2M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>npm</a></div>
       </article>
       <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
         <h3><a href="https://github.com/dev-henen/js-ts-utils">js-ts-utils</a></h3>
-        <p>A collection of JavaScript and TypeScript libraries and utility functions for React, Next.js, Svelte, SvelteKit and similar frameworks.</p>
-        <ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>Utilities</li></ul>
-        <div class="links"><a href="https://github.com/dev-henen/js-ts-utils">Source code</a></div>
+        <p>JavaScript and TypeScript utilities for React, Next.js, Svelte and SvelteKit.</p>
+        <div class="meta">JavaScript · TypeScript</div>
+        <div class="links"><a href="https://github.com/dev-henen/js-ts-utils"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Source</a></div>
       </article>
       <article class="card">
-        <h3><a href="https://github.com/dev-henen/Chat-App-in-PHP-MySQL">Chat app in PHP and MySQL</a></h3>
-        <p>A messaging app in object-oriented PHP and MySQL with sign-up, friends, image messages, replies, online status and profile editing.</p>
-        <ul class="tags"><li>PHP</li><li>MySQL</li><li>JavaScript</li></ul>
-        <div class="links"><a href="https://github.com/dev-henen/Chat-App-in-PHP-MySQL">Source code</a></div>
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-3 3V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-3-3h-6a2 2 0 0 1-2-2v-1"/></svg></div>
+        <h3><a href="https://github.com/dev-henen/Chat-App-in-PHP-MySQL">Chat App</a></h3>
+        <p>A messaging app with friends, image messages, replies and online status.</p>
+        <div class="meta">PHP · MySQL</div>
+        <div class="links"><a href="https://github.com/dev-henen/Chat-App-in-PHP-MySQL"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Source</a></div>
       </article>
       <article class="card">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
         <h3><a href="https://github.com/dev-henen/H-Blog-Manager-Script">H-Blog-Manager-Script</a></h3>
-        <p>A PHP blog management script with custom templates, an admin dashboard, posts and pages, media, user management and newsletters.</p>
-        <ul class="tags"><li>PHP</li><li>CMS</li><li>Blog</li></ul>
-        <div class="links"><a href="https://github.com/dev-henen/H-Blog-Manager-Script">Source code</a></div>
+        <p>A blog CMS with custom templates, an admin dashboard and newsletters.</p>
+        <div class="meta">PHP · MySQL</div>
+        <div class="links"><a href="https://github.com/dev-henen/H-Blog-Manager-Script"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Source</a></div>
       </article>
     </div>
   </section>
-
 </main>
 
 <footer>
   <div class="wrap">
-    <a href="https://dev-henen.github.io/videditbridge/index.html">VideditBridge</a> · <a href="https://doxlore.com">Doxlore</a>
+    <a href="https://dev-henen.github.io/videditbridge/index.html">VideditBridge</a> · <a href="https://doxlore.com">Doxlore</a> · <a href="https://zephy-play.vercel.app">ZephyPlay</a>
   </div>
 </footer>
 </body>
