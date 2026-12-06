@@ -13,7 +13,10 @@ const SITEMAP_URL = process.env.SITEMAP_URL || `${SITE}/sitemap.xml`;
 const DATA_FILE = 'data/doxlore.json';
 const PAGE_FILE = 'doxlore.html';
 const ROOT_SITEMAP = 'sitemap.xml';
-const MAX_ITEMS = 300;
+// Newest entries kept per type, so one busy type (each new product adds many
+// comparison pairs) can't push the others off the page.
+const MAX_PER_TYPE = { Topic: 120, Product: 100, Entity: 50, Comparison: 50 };
+const MAX_OTHER = 50;
 const MAX_SITEMAPS = 50;
 const LANG = process.env.DOXLORE_LANG || 'en';
 
@@ -95,6 +98,7 @@ const SPELLINGS = Object.fromEntries([
   'iPhone', 'iPad', 'iPod', 'iOS', 'iMac', 'macOS', 'MacBook', 'AirPods', 'AirTag', 'PlayStation', 'YouTube', 'TikTok',
   'WhatsApp', 'LinkedIn', 'PayPal', 'OnePlus', 'eBay', 'ChatGPT', 'OpenAI', 'DeepSeek', 'GoPro', 'DJI', 'LG', 'HP', 'BMW',
   'GTA', 'AI', 'TV', 'PC', 'PS', 'VR', 'AR', 'EV', 'SUV', 'USB', 'SSD', 'GPU', 'CPU', 'RAM', 'OLED', 'LCD', 'HDR', 'NFC',
+  'SE', 'LTE', 'GPS', '5G', '4G', 'USB-C', 'HD', 'UHD', '4K', '8K', 'QLED', 'LED', 'ANC', 'NVMe', 'RTX', 'GTX', 'RGB', 'IPS', 'mAh', 'AMD', 'NVIDIA', 'MSI', 'ASUS', 'TCL', 'JBL', 'AKG',
   'UK', 'US', 'EU', 'NBA', 'NFL', 'FIFA', 'UFC', 'F1', 'MCU', 'DC', 'HBO', 'BBC', 'API', 'FAQ', 'XL', 'XS',
 ].map((w) => [w.toLowerCase(), w]));
 const MINOR = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'vs', 'via', 'with']);
@@ -103,8 +107,17 @@ function titleFromSlug(slug) {
   const words = slug.replace(/\.[a-z0-9]+$/i, '').split(/[-_\s]+/).filter(Boolean);
   // Drop a trailing id such as "a1b2c3d4" or "1234567".
   if (words.length > 1 && /^(?=.*\d)[0-9a-f]{6,}$/i.test(words[words.length - 1])) words.pop();
+  // Undo what slugging did to punctuation: "apple-s-iphone" was "Apple's iPhone",
+  // "2-899" was "2,899" (a thousands group), "don-t" was "don't".
+  for (let i = words.length - 1; i > 0; i -= 1) {
+    const w = words[i].toLowerCase();
+    if (['s', 't', 're', 've', 'll', 'd', 'm'].includes(w) && /[a-z]$/i.test(words[i - 1])) { words.splice(i - 1, 2, `${words[i - 1]}'${w}`); }
+    else if (/^\d{3}$/.test(w) && /^\d{1,3}$/.test(words[i - 1])) { words.splice(i - 1, 2, `${words[i - 1]},${w}`); }
+  }
   return words.map((raw, i) => {
     const w = raw.toLowerCase();
+    const [base, suffix] = w.split("'");
+    if (suffix !== undefined) return (SPELLINGS[base] || base.charAt(0).toUpperCase() + base.slice(1)) + "'" + suffix;
     if (SPELLINGS[w]) return SPELLINGS[w];
     if (i > 0 && MINOR.has(w)) return w;
     // Short letter+digit models such as ps5, s24, m3, rtx4090 read best in capitals.
@@ -274,10 +287,14 @@ async function main() {
     items.push({ loc, ...c, date });
   }
   items.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
-  const top = items.slice(0, MAX_ITEMS);
+  const taken = {};
+  const top = items.filter((it) => {
+    taken[it.type] = (taken[it.type] || 0) + 1;
+    return taken[it.type] <= (MAX_PER_TYPE[it.type] ?? MAX_OTHER);
+  });
 
   // Only rewrite files when the list itself changed, so the bot doesn't commit every run.
-  const signature = JSON.stringify(top.map((i) => [i.loc, i.date]));
+  const signature = JSON.stringify(top.map((i) => [i.loc, i.date, i.type, i.title]));
   if (store.signature === signature) { console.log(`No changes (${top.length} entries).`); return; }
 
   store.signature = signature;
